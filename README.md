@@ -14,7 +14,7 @@ OutreachSaaS is a multi-tenant platform designed for structured, compliant B2B o
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** Next.js 14, Tailwind CSS, Lucide Icons, Axios.
+- **Frontend:** Next.js 16, Tailwind CSS, Lucide Icons, Axios.
 - **Backend:** Node.js, Express, Prisma (PostgreSQL), BullMQ (Redis).
 - **AI Layer:** Ollama (Local LLM) for data structuring.
 - **Infrastructure:** Docker Compose for localized PostgreSQL and Redis.
