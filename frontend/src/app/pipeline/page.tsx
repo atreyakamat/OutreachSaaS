@@ -8,13 +8,13 @@ import {
   Plus,
   Filter,
   ArrowRight,
-  Star,
+  Star, 
   Clock
-} from 'lucide-react';
-import Link from 'next/link';
+  } from 'lucide-react';
+  import Link from 'next/link';
+  import toast from 'react-hot-toast';
 
-const STAGES = [
-  'discovered',
+  const STAGES = [  'discovered',
   'contact identified',
   'message sent',
   'replied',
@@ -53,6 +53,7 @@ export default function PipelinePage() {
       setPipeline(response.data);
     } catch {
       console.error('Failed to fetch pipeline');
+      toast.error('Failed to load pipeline data');
     } finally {
       setLoading(false);
     }
@@ -63,8 +64,9 @@ export default function PipelinePage() {
     try {
       await api.patch(`/pipeline/${id}/stage`, { stage: newStage });
       fetchPipeline();
+      toast.success('Pipeline stage updated');
     } catch {
-      alert('Failed to update stage');
+      toast.error('Failed to update stage');
     } finally {
       setUpdatingId(null);
     }

@@ -11,6 +11,7 @@ import {
   Globe,
   Briefcase
 } from 'lucide-react';
+import toast from 'react-hot-toast';
 
 interface AnalyticsData {
   stats: {
@@ -43,6 +44,7 @@ export default function AnalyticsPage() {
       setData(response.data);
     } catch {
       console.error('Failed to fetch analytics');
+      toast.error('Failed to load analytics data');
     } finally {
       setLoading(false);
     }

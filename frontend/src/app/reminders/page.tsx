@@ -11,6 +11,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import Link from 'next/link';
+import toast from 'react-hot-toast';
 
 interface Reminder {
   id: string;
@@ -38,6 +39,7 @@ export default function RemindersPage() {
       setReminders(response.data);
     } catch {
       console.error('Failed to fetch reminders');
+      toast.error('Failed to load reminders');
     } finally {
       setLoading(false);
     }
